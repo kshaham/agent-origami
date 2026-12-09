@@ -1,0 +1,973 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Liquid glass card — premium light & dark mode */
+@layer components {
+  .glass-card {
+    background: linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 0.85) 0%,
+      rgba(255, 255, 255, 0.65) 50%,
+      rgba(255, 255, 255, 0.80) 100%
+    );
+    backdrop-filter: blur(24px) saturate(1.4);
+    -webkit-backdrop-filter: blur(24px) saturate(1.4);
+    border: 1px solid rgba(255, 255, 255, 0.55);
+    border-top: 1px solid rgba(255, 255, 255, 0.75);
+    border-left: 1px solid rgba(255, 255, 255, 0.65);
+    box-shadow:
+      0 2px 4px rgba(0, 0, 0, 0.02),
+      0 8px 24px rgba(0, 0, 0, 0.06),
+      0 20px 48px rgba(0, 0, 0, 0.04),
+      inset 0 1px 0 rgba(255, 255, 255, 0.6),
+      inset 0 -1px 0 rgba(0, 0, 0, 0.02);
+    transition: box-shadow 0.3s ease, transform 0.3s ease;
+  }
+  .glass-card:hover {
+    box-shadow:
+      0 2px 4px rgba(0, 0, 0, 0.03),
+      0 12px 32px rgba(0, 0, 0, 0.08),
+      0 28px 56px rgba(0, 0, 0, 0.05),
+      inset 0 1px 0 rgba(255, 255, 255, 0.7),
+      inset 0 -1px 0 rgba(0, 0, 0, 0.02);
+  }
+  .dark .glass-card {
+    background: linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 0.08) 0%,
+      rgba(255, 255, 255, 0.04) 50%,
+      rgba(255, 255, 255, 0.07) 100%
+    );
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-top: 1px solid rgba(255, 255, 255, 0.18);
+    border-left: 1px solid rgba(255, 255, 255, 0.14);
+    box-shadow:
+      0 2px 4px rgba(0, 0, 0, 0.08),
+      0 8px 24px rgba(0, 0, 0, 0.18),
+      0 20px 48px rgba(0, 0, 0, 0.12),
+      inset 0 1px 0 rgba(255, 255, 255, 0.08),
+      inset 0 -1px 0 rgba(0, 0, 0, 0.1);
+  }
+  .dark .glass-card:hover {
+    box-shadow:
+      0 2px 4px rgba(0, 0, 0, 0.1),
+      0 12px 32px rgba(0, 0, 0, 0.22),
+      0 28px 56px rgba(0, 0, 0, 0.14),
+      inset 0 1px 0 rgba(255, 255, 255, 0.1),
+      inset 0 -1px 0 rgba(0, 0, 0, 0.12);
+  }
+}
+
+/* Performance optimizations for crane icon */
+@layer utilities {
+  /* Crane icon filter transitions - CSS-based for better performance */
+  .crane-filter-light {
+    filter: brightness(0) saturate(100%) invert(47%) sepia(12%) saturate(877%) hue-rotate(334deg)
+      brightness(92%) contrast(89%);
+    transition: filter 0.2s ease-in-out;
+  }
+
+  .crane-filter-dark {
+    filter: brightness(0) saturate(100%) invert(80%) sepia(43%) saturate(2185%) hue-rotate(101deg)
+      brightness(101%) contrast(101%);
+    transition: filter 0.2s ease-in-out;
+  }
+
+  /* Hardware acceleration for crane icon */
+  .crane-icon-container {
+    will-change: filter;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    transform: translateZ(0);
+    -webkit-transform: translateZ(0);
+    contain: layout style paint;
+  }
+
+  /* Wing flap animation for crane icon */
+  .crane-flap {
+    animation: wingFlap 2s ease-in-out infinite;
+    transform-origin: center center;
+  }
+
+  @keyframes wingFlap {
+    0%, 100% {
+      transform: translateZ(0) scaleX(1) rotateY(0deg);
+    }
+    25% {
+      transform: translateZ(0) scaleX(0.92) rotateY(8deg);
+    }
+    50% {
+      transform: translateZ(0) scaleX(1) rotateY(0deg);
+    }
+    75% {
+      transform: translateZ(0) scaleX(0.92) rotateY(-8deg);
+    }
+  }
+}
+
+/* LIGHT MODE - Emerald Green Color Scheme */
+:root {
+  /* Theme accent — must be defined before any references */
+  --brand-green: #34d399; /* Primary accent */
+  --brand-green-hover: #6ee7b7; /* Hover state */
+  --brand-dark-green: #08312a; /* Dark teal/green background */
+  --brand-dark-green-hover: #0a4a3d; /* Hover darker green */
+
+  /* Emerald Green Primary Colors */
+  --brand-mocha: #0D6B4F; /* Emerald Primary */
+  --brand-mocha-light: var(--brand-green-hover); /* Accent hover */
+  --brand-mocha-dark: #065F46; /* Darker variant */
+  --brand-mocha-accent: #A7F3D0; /* Accent variant */
+
+  /* Complementary green tones */
+  --brand-cream: #ECFDF5; /* Soft green tint */
+  --brand-terracotta: var(--brand-green); /* Primary accent */
+  --brand-sage: var(--brand-green); /* Primary accent */
+  --brand-caramel: #047857; /* Emerald 700 */
+
+  /* Neutral Colors - Green earth tones */
+  --text-primary: #0D3B2F; /* Deep green */
+  --text-secondary: #1A5C47; /* Medium green */
+  --text-tertiary: #5C9080; /* Muted green */
+  --background-light: #F0FDF4; /* Light green background */
+  --background-white: #ffffff; /* Pure white */
+
+  /* Transparent variants for overlays */
+  --white-80: rgba(255, 255, 255, 0.8);
+  --white-100: rgba(255, 255, 255, 1);
+  --dark-overlay: rgba(13, 59, 47, 0.95);
+  --mocha-overlay: rgba(5, 150, 105, 0.1);
+
+  --button-outline: rgba(13, 59, 47, 0.12);
+  --badge-outline: rgba(5, 150, 105, 0.15);
+
+  /* Automatic computation of border around primary / danger buttons */
+  --opaque-button-border-intensity: -8; /* In terms of percentages */
+
+  /* Backgrounds applied on top of other backgrounds when hovered/active */
+  --elevate-1: rgba(6, 95, 70, 0.03);
+  --elevate-2: rgba(6, 95, 70, 0.06);
+
+  --background: 150 30% 98%;
+
+  --foreground: 155 35% 20%;
+
+  --border: 150 25% 88%;
+
+  --card: 150 30% 97%;
+
+  --card-foreground: 155 35% 20%;
+
+  --card-border: 150 25% 85%;
+
+  --sidebar: 150 30% 96%;
+
+  --sidebar-foreground: 155 35% 20%;
+
+  --sidebar-border: 150 25% 88%;
+
+  --sidebar-primary: 155 35% 40%;
+
+  --sidebar-primary-foreground: 0 0% 100%;
+
+  --sidebar-accent: 150 25% 92%;
+
+  --sidebar-accent-foreground: 155 35% 20%;
+
+  --sidebar-ring: 155 35% 40%;
+
+  --popover: 150 30% 98%;
+
+  --popover-foreground: 155 35% 20%;
+
+  --popover-border: 150 25% 86%;
+
+  --primary: 155 35% 40%;
+
+  --primary-foreground: 0 0% 100%;
+
+  --secondary: 150 25% 90%;
+
+  --secondary-foreground: 155 35% 28%;
+
+  --muted: 150 25% 92%;
+
+  --muted-foreground: 155 25% 42%;
+
+  --accent: 150 25% 88%;
+
+  --accent-foreground: 155 35% 28%;
+
+  --destructive: 10 70% 55%;
+
+  --destructive-foreground: 0 0% 98%;
+
+  --input: 150 25% 86%;
+  --ring: 155 35% 40%;
+  --chart-1: 155 35% 40%;
+  --chart-2: 160 45% 50%;
+  --chart-3: 85 25% 58%;
+  --chart-4: 140 50% 55%;
+  --chart-5: 340 40% 50%;
+
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-serif: Georgia, serif;
+  --font-mono: 'JetBrains Mono', 'Menlo', monospace;
+  --font-heading: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+  --radius: 0.5rem;
+  --shadow-2xs: 0px 1px 2px 0px hsl(0 0% 0% / 0.03);
+  --shadow-xs: 0px 1px 3px 0px hsl(0 0% 0% / 0.08);
+  --shadow-sm: 0px 2px 4px -1px hsl(0 0% 0% / 0.06), 0px 1px 2px -1px hsl(0 0% 0% / 0.04);
+  --shadow: 0px 4px 6px -1px hsl(0 0% 0% / 0.08), 0px 2px 4px -2px hsl(0 0% 0% / 0.05);
+  --shadow-md: 0px 6px 12px -2px hsl(0 0% 0% / 0.1), 0px 3px 6px -3px hsl(0 0% 0% / 0.06);
+  --shadow-lg: 0px 10px 20px -5px hsl(0 0% 0% / 0.12), 0px 6px 10px -6px hsl(0 0% 0% / 0.08);
+  --shadow-xl: 0px 20px 30px -10px hsl(0 0% 0% / 0.15), 0px 10px 15px -10px hsl(0 0% 0% / 0.1);
+  --shadow-2xl: 0px 30px 50px -15px hsl(0 0% 0% / 0.18);
+  --tracking-normal: 0em;
+  --spacing: 0.25rem;
+
+  --paper-texture-opacity: 0.02;
+  --fold-crease: 0 0% 82%;
+  --origami-highlight: 141 70% 50%;
+
+  /* Automatically computed borders - intensity can be controlled by the user by the --opaque-button-border-intensity setting */
+
+  /* Fallback for older browsers */
+  --sidebar-primary-border: hsl(var(--sidebar-primary));
+  --sidebar-primary-border: hsl(
+    from hsl(var(--sidebar-primary)) h s calc(l + var(--opaque-button-border-intensity)) / alpha
+  );
+
+  /* Fallback for older browsers */
+  --sidebar-accent-border: hsl(var(--sidebar-accent));
+  --sidebar-accent-border: hsl(
+    from hsl(var(--sidebar-accent)) h s calc(l + var(--opaque-button-border-intensity)) / alpha
+  );
+
+  /* Fallback for older browsers */
+  --primary-border: hsl(var(--primary));
+  --primary-border: hsl(
+    from hsl(var(--primary)) h s calc(l + var(--opaque-button-border-intensity)) / alpha
+  );
+
+  /* Fallback for older browsers */
+  --secondary-border: hsl(var(--secondary));
+  --secondary-border: hsl(
+    from hsl(var(--secondary)) h s calc(l + var(--opaque-button-border-intensity)) / alpha
+  );
+
+  /* Fallback for older browsers */
+  --muted-border: hsl(var(--muted));
+  --muted-border: hsl(
+    from hsl(var(--muted)) h s calc(l + var(--opaque-button-border-intensity)) / alpha
+  );
+
+  /* Fallback for older browsers */
+  --accent-border: hsl(var(--accent));
+  --accent-border: hsl(
+    from hsl(var(--accent)) h s calc(l + var(--opaque-button-border-intensity)) / alpha
+  );
+
+  /* Fallback for older browsers */
+  --destructive-border: hsl(var(--destructive));
+  --destructive-border: hsl(
+    from hsl(var(--destructive)) h s calc(l + var(--opaque-button-border-intensity)) / alpha
+  );
+}
+
+.dark {
+  /* Dark theme accents */
+  --brand-green: #34d399; /* Primary accent */
+  --brand-green-hover: #6ee7b7; /* Hover state */
+  --brand-dark-green: #08312a; /* Dark teal/green background */
+  --brand-dark-green-hover: #0a4a3d; /* Hover darker green */
+
+  --button-outline: rgba(52, 211, 153, 0.15);
+  --badge-outline: rgba(52, 211, 153, 0.1);
+
+  --opaque-button-border-intensity: 9; /* In terms of percentages */
+
+  /* Backgrounds applied on top of other backgrounds when hovered/active */
+  --elevate-1: rgba(52, 211, 153, 0.04);
+  --elevate-2: rgba(52, 211, 153, 0.08);
+
+  --background: 166 85% 9%;
+
+  --foreground: 166 25% 94%;
+
+  --border: 166 45% 18%;
+
+  --card: 166 75% 11%;
+
+  --card-foreground: 166 25% 94%;
+
+  --card-border: 166 45% 18%;
+
+  --sidebar: 166 85% 9%;
+
+  --sidebar-foreground: 166 25% 94%;
+
+  --sidebar-border: 166 45% 18%;
+
+  --sidebar-primary: 153 100% 45%;
+
+  --sidebar-primary-foreground: 166 85% 9%;
+
+  --sidebar-accent: 166 55% 16%;
+
+  --sidebar-accent-foreground: 153 100% 70%;
+
+  --sidebar-ring: 153 100% 45%;
+
+  --popover: 166 75% 11%;
+
+  --popover-foreground: 166 25% 94%;
+
+  --popover-border: 166 45% 18%;
+
+  --primary: 153 100% 45%;
+
+  --primary-foreground: 166 85% 9%;
+
+  --secondary: 166 55% 16%;
+
+  --secondary-foreground: 153 100% 70%;
+
+  --muted: 166 50% 14%;
+
+  --muted-foreground: 166 15% 65%;
+
+  --accent: 153 100% 25%;
+
+  --accent-foreground: 153 100% 85%;
+
+  --destructive: 0 84% 60%;
+
+  --destructive-foreground: 0 0% 98%;
+
+  --input: 166 45% 18%;
+  --ring: 153 100% 45%;
+  --chart-1: 153 100% 45%;
+  --chart-2: 153 80% 60%;
+  --chart-3: 166 70% 55%;
+  --chart-4: 180 65% 50%;
+  --chart-5: 140 75% 55%;
+
+  --shadow-2xs: 0px 1px 2px 0px hsl(0 0% 0% / 0.4);
+  --shadow-xs: 0px 1px 3px 0px hsl(0 0% 0% / 0.5);
+  --shadow-sm: 0px 2px 4px -1px hsl(0 0% 0% / 0.45), 0px 1px 2px -1px hsl(0 0% 0% / 0.35);
+  --shadow: 0px 4px 6px -1px hsl(0 0% 0% / 0.5), 0px 2px 4px -2px hsl(0 0% 0% / 0.4);
+  --shadow-md: 0px 6px 12px -2px hsl(0 0% 0% / 0.55), 0px 3px 6px -3px hsl(0 0% 0% / 0.45);
+  --shadow-lg: 0px 10px 20px -5px hsl(0 0% 0% / 0.6), 0px 6px 10px -6px hsl(0 0% 0% / 0.5);
+  --shadow-xl: 0px 20px 30px -10px hsl(0 0% 0% / 0.65), 0px 10px 15px -10px hsl(0 0% 0% / 0.55);
+  --shadow-2xl: 0px 30px 50px -15px hsl(0 0% 0% / 0.7);
+
+  --paper-texture-opacity: 0.03;
+  --fold-crease: 240 4% 28%;
+  --origami-highlight: 141 70% 55%;
+
+  /* Fallback for older browsers */
+  --sidebar-primary-border: hsl(var(--sidebar-primary));
+  --sidebar-primary-border: hsl(
+    from hsl(var(--sidebar-primary)) h s calc(l + var(--opaque-button-border-intensity)) / alpha
+  );
+
+  /* Fallback for older browsers */
+  --sidebar-accent-border: hsl(var(--sidebar-accent));
+  --sidebar-accent-border: hsl(
+    from hsl(var(--sidebar-accent)) h s calc(l + var(--opaque-button-border-intensity)) / alpha
+  );
+
+  /* Fallback for older browsers */
+  --primary-border: hsl(var(--primary));
+  --primary-border: hsl(
+    from hsl(var(--primary)) h s calc(l + var(--opaque-button-border-intensity)) / alpha
+  );
+
+  /* Fallback for older browsers */
+  --secondary-border: hsl(var(--secondary));
+  --secondary-border: hsl(
+    from hsl(var(--secondary)) h s calc(l + var(--opaque-button-border-intensity)) / alpha
+  );
+
+  /* Fallback for older browsers */
+  --muted-border: hsl(var(--muted));
+  --muted-border: hsl(
+    from hsl(var(--muted)) h s calc(l + var(--opaque-button-border-intensity)) / alpha
+  );
+
+  /* Fallback for older browsers */
+  --accent-border: hsl(var(--accent));
+  --accent-border: hsl(
+    from hsl(var(--accent)) h s calc(l + var(--opaque-button-border-intensity)) / alpha
+  );
+
+  /* Fallback for older browsers */
+  --destructive-border: hsl(var(--destructive));
+  --destructive-border: hsl(
+    from hsl(var(--destructive)) h s calc(l + var(--opaque-button-border-intensity)) / alpha
+  );
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply font-sans antialiased bg-background text-foreground;
+    padding-left: env(safe-area-inset-left);
+    padding-right: env(safe-area-inset-right);
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-heading);
+  }
+}
+
+/**
+ * Using the elevate system.
+ * Automatic contrast adjustment.
+ *
+ * <element className="hover-elevate" />
+ * <element className="active-elevate-2" />
+ *
+ * // Using the tailwind utility when a data attribute is "on"
+ * <element className="toggle-elevate data-[state=on]:toggle-elevated" />
+ * // Or manually controlling the toggle state
+ * <element className="toggle-elevate toggle-elevated" />
+ *
+ * Elevation systems have to handle many states.
+ * - not-hovered, vs. hovered vs. active  (three mutually exclusive states)
+ * - toggled or not
+ * - focused or not (this is not handled with these utilities)
+ *
+ * Even without handling focused or not, this is six possible combinations that
+ * need to be distinguished from eachother visually.
+ */
+@layer utilities {
+  /* Hide ugly search cancel button in Chrome until we can style it properly */
+  input[type='search']::-webkit-search-cancel-button {
+    @apply hidden;
+  }
+
+  /* Placeholder styling for contentEditable div */
+  [contenteditable][data-placeholder]:empty::before {
+    content: attr(data-placeholder);
+    color: hsl(var(--muted-foreground));
+    pointer-events: none;
+  }
+
+  /* .no-default-hover-elevate/no-default-active-elevate is an escape hatch so consumers of
+   * buttons/badges can remove the automatic brightness adjustment on interactions
+   * and program their own. */
+  .no-default-hover-elevate {
+  }
+
+  .no-default-active-elevate {
+  }
+
+  /**
+   * Toggleable backgrounds go behind the content. Hoverable/active goes on top.
+   * This way they can stack/compound. Both will overlap the parent's borders!
+   * So borders will be automatically adjusted both on toggle, and hover/active,
+   * and they will be compounded.
+   */
+  .toggle-elevate::before,
+  .toggle-elevate-2::before {
+    content: '';
+    pointer-events: none;
+    position: absolute;
+    inset: 0px;
+    border-radius: inherit;
+    z-index: -1;
+  }
+
+  .toggle-elevate.toggle-elevated::before {
+    background-color: var(--elevate-2);
+  }
+
+  /* If there's a 1px border, adjust the inset so that it covers that parent's border */
+  .border.toggle-elevate::before {
+    inset: -1px;
+  }
+
+  /* Does not work on elements with overflow:hidden! */
+  .hover-elevate:not(.no-default-hover-elevate),
+  .active-elevate:not(.no-default-active-elevate),
+  .hover-elevate-2:not(.no-default-hover-elevate),
+  .active-elevate-2:not(.no-default-active-elevate) {
+    position: relative;
+    z-index: 0;
+  }
+
+  .hover-elevate:not(.no-default-hover-elevate)::after,
+  .active-elevate:not(.no-default-active-elevate)::after,
+  .hover-elevate-2:not(.no-default-hover-elevate)::after,
+  .active-elevate-2:not(.no-default-active-elevate)::after {
+    content: '';
+    pointer-events: none;
+    position: absolute;
+    inset: 0px;
+    border-radius: inherit;
+    z-index: 999;
+  }
+
+  .hover-elevate:hover:not(.no-default-hover-elevate)::after,
+  .active-elevate:active:not(.no-default-active-elevate)::after {
+    background-color: var(--elevate-1);
+  }
+
+  .hover-elevate-2:hover:not(.no-default-hover-elevate)::after,
+  .active-elevate-2:active:not(.no-default-active-elevate)::after {
+    background-color: var(--elevate-2);
+  }
+
+  /* If there's a 1px border, adjust the inset so that it covers that parent's border */
+  .border.hover-elevate:not(.no-hover-interaction-elevate)::after,
+  .border.active-elevate:not(.no-active-interaction-elevate)::after,
+  .border.hover-elevate-2:not(.no-hover-interaction-elevate)::after,
+  .border.active-elevate-2:not(.no-active-interaction-elevate)::after,
+  .border.hover-elevate:not(.no-hover-interaction-elevate)::after {
+    inset: -1px;
+  }
+
+  .paper-texture {
+    position: relative;
+  }
+
+  .paper-texture::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 2px,
+      hsl(var(--foreground) / var(--paper-texture-opacity)) 2px,
+      hsl(var(--foreground) / var(--paper-texture-opacity)) 3px
+    );
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  .fold-crease {
+    border-color: hsl(var(--fold-crease));
+  }
+
+  .gradient-text-primary {
+    background: linear-gradient(135deg, hsl(var(--chart-1)), hsl(var(--chart-2)));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .gradient-text-accent {
+    background: linear-gradient(135deg, hsl(var(--chart-3)), hsl(var(--chart-5)));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .origami-shadow {
+    box-shadow: var(--shadow-lg);
+  }
+
+  .origami-shadow-sm {
+    box-shadow: var(--shadow-sm);
+  }
+
+  .glass-morphism {
+    backdrop-filter: blur(12px) saturate(180%);
+    background-color: hsl(var(--background) / 0.75);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hover-elevate::after,
+    .active-elevate::after,
+    .hover-elevate-2::after,
+    .active-elevate-2::after {
+      transition: none;
+    }
+  }
+
+  /* Electricity flow animation for completed lines */
+  /* Dash pattern is 30 20 (total 50), so animate by 50 for seamless loop */
+  @keyframes electricityFlow {
+    0% {
+      stroke-dashoffset: 50;
+    }
+    100% {
+      stroke-dashoffset: 0;
+    }
+  }
+
+  .electricity-flow {
+    animation: electricityFlow 1.2s linear infinite;
+  }
+
+  /* Award-winning liquid-glass button effects */
+  @keyframes shimmer {
+    0% {
+      background-position: -200% center;
+    }
+    100% {
+      background-position: 200% center;
+    }
+  }
+
+  @keyframes liquid-flow {
+    0%,
+    100% {
+      background-position: 0% 50%;
+    }
+    50% {
+      background-position: 100% 50%;
+    }
+  }
+
+  /* Primary CTA Button - Light Mode (Green) */
+  .liquid-glass-primary-light {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(135deg, #065F46 0%, #0D6B4F 30%, #065F46 70%, #054D38 100%);
+    background-size: 200% 200%;
+    animation: liquid-flow 4s ease-in-out infinite;
+    box-shadow:
+      0 4px 15px -4px rgba(6, 95, 70, 0.5),
+      0 0 20px rgba(6, 95, 70, 0.2),
+      inset 0 1px 0 rgba(255, 255, 255, 0.2),
+      inset 0 -1px 0 rgba(0, 0, 0, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(8px);
+  }
+
+  .liquid-glass-primary-light::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(
+      105deg,
+      transparent 20%,
+      rgba(255, 255, 255, 0.15) 40%,
+      rgba(255, 255, 255, 0.2) 50%,
+      rgba(255, 255, 255, 0.15) 60%,
+      transparent 80%
+    );
+    pointer-events: none;
+  }
+
+  .liquid-glass-primary-light:hover {
+    transform: translateY(-2px) scale(1.02);
+    box-shadow:
+      0 8px 25px -6px rgba(6, 95, 70, 0.6),
+      0 0 30px rgba(6, 95, 70, 0.3),
+      inset 0 1px 0 rgba(255, 255, 255, 0.3),
+      inset 0 -1px 0 rgba(0, 0, 0, 0.15);
+  }
+
+  .liquid-glass-primary-light:active {
+    transform: translateY(0) scale(0.98);
+  }
+
+  /* Primary CTA Button - Dark Mode (Green) */
+  .liquid-glass-primary-dark {
+    position: relative;
+    overflow: hidden;
+    background: #34d399;
+    box-shadow:
+      0 4px 15px -4px rgba(52, 211, 153, 0.3),
+      inset 0 1px 0 rgba(255, 255, 255, 0.3),
+      inset 0 -1px 0 rgba(0, 0, 0, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(8px);
+  }
+
+  .liquid-glass-primary-dark::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(
+      105deg,
+      transparent 20%,
+      rgba(255, 255, 255, 0.2) 40%,
+      rgba(255, 255, 255, 0.25) 50%,
+      rgba(255, 255, 255, 0.2) 60%,
+      transparent 80%
+    );
+    pointer-events: none;
+  }
+
+  .liquid-glass-primary-dark:hover {
+    transform: translateY(-2px) scale(1.02);
+    box-shadow:
+      0 8px 25px -6px rgba(52, 211, 153, 0.4),
+      inset 0 1px 0 rgba(255, 255, 255, 0.4),
+      inset 0 -1px 0 rgba(0, 0, 0, 0.15);
+  }
+
+  .liquid-glass-primary-dark:active {
+    transform: translateY(0) scale(0.98);
+  }
+
+  /* Secondary Button - Light Mode (Glass with green tint) */
+  .liquid-glass-secondary-light {
+    position: relative;
+    overflow: hidden;
+    background: rgba(6, 95, 70, 0.1);
+    box-shadow:
+      0 2px 10px -2px rgba(6, 95, 70, 0.2),
+      inset 0 1px 0 rgba(255, 255, 255, 0.5),
+      inset 0 -1px 0 rgba(6, 95, 70, 0.1);
+    border: 1px solid rgba(6, 95, 70, 0.25);
+    backdrop-filter: blur(12px);
+  }
+
+  .liquid-glass-secondary-light::before {
+    display: none;
+  }
+
+  .liquid-glass-secondary-light:hover {
+    transform: translateY(-1px);
+    background: rgba(6, 95, 70, 0.15);
+    box-shadow:
+      0 4px 15px -4px rgba(6, 95, 70, 0.3),
+      inset 0 1px 0 rgba(255, 255, 255, 0.6),
+      inset 0 -1px 0 rgba(6, 95, 70, 0.15);
+  }
+
+  .liquid-glass-secondary-light:active {
+    transform: translateY(0) scale(0.98);
+  }
+
+  /* Secondary Button - Dark Mode (Glass with green tint) */
+  .liquid-glass-secondary-dark {
+    position: relative;
+    overflow: hidden;
+    background: rgba(52, 211, 153, 0.1);
+    box-shadow:
+      0 2px 10px -2px rgba(0, 0, 0, 0.2),
+      inset 0 1px 0 rgba(255, 255, 255, 0.1),
+      inset 0 -1px 0 rgba(0, 0, 0, 0.2);
+    border: 1px solid rgba(52, 211, 153, 0.3);
+    backdrop-filter: blur(12px);
+  }
+
+  .liquid-glass-secondary-dark::before {
+    display: none;
+  }
+
+  .liquid-glass-secondary-dark:hover {
+    transform: translateY(-1px);
+    background: rgba(52, 211, 153, 0.15);
+    box-shadow:
+      0 4px 15px -4px rgba(0, 0, 0, 0.3),
+      inset 0 1px 0 rgba(255, 255, 255, 0.15),
+      inset 0 -1px 0 rgba(0, 0, 0, 0.25);
+  }
+
+  .liquid-glass-secondary-dark:active {
+    transform: translateY(0) scale(0.98);
+  }
+
+  /* Outline/Ghost Button - Light Mode */
+  .liquid-glass-outline-light {
+    position: relative;
+    overflow: hidden;
+    background: rgba(255, 255, 255, 0.7);
+    box-shadow:
+      0 2px 8px -2px rgba(6, 95, 70, 0.15),
+      inset 0 1px 0 rgba(255, 255, 255, 0.8);
+    border: 1.5px solid rgba(6, 95, 70, 0.3);
+    backdrop-filter: blur(8px);
+  }
+
+  .liquid-glass-outline-light::before {
+    display: none;
+  }
+
+  .liquid-glass-outline-light:hover {
+    transform: translateY(-1px);
+    background: rgba(6, 95, 70, 0.08);
+    border-color: rgba(6, 95, 70, 0.5);
+    box-shadow:
+      0 4px 12px -4px rgba(6, 95, 70, 0.25),
+      inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  }
+
+  .liquid-glass-outline-light:active {
+    transform: translateY(0) scale(0.98);
+  }
+
+  /* Outline/Ghost Button - Dark Mode */
+  .liquid-glass-outline-dark {
+    position: relative;
+    overflow: hidden;
+    background: rgba(8, 49, 42, 0.6);
+    box-shadow:
+      0 2px 8px -2px rgba(0, 0, 0, 0.15),
+      inset 0 1px 0 rgba(255, 255, 255, 0.05);
+    border: 1.5px solid rgba(52, 211, 153, 0.35);
+    backdrop-filter: blur(8px);
+  }
+
+  .liquid-glass-outline-dark::before {
+    display: none;
+  }
+
+  .liquid-glass-outline-dark:hover {
+    transform: translateY(-1px);
+    background: rgba(52, 211, 153, 0.1);
+    border-color: rgba(52, 211, 153, 0.6);
+    box-shadow:
+      0 4px 12px -4px rgba(0, 0, 0, 0.2),
+      inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  }
+
+  .liquid-glass-outline-dark:active {
+    transform: translateY(0) scale(0.98);
+  }
+
+  /* Disabled state for all liquid-glass buttons */
+  .liquid-glass-primary-light:disabled,
+  .liquid-glass-primary-dark:disabled,
+  .liquid-glass-secondary-light:disabled,
+  .liquid-glass-secondary-dark:disabled,
+  .liquid-glass-outline-light:disabled,
+  .liquid-glass-outline-dark:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none !important;
+    animation: none;
+  }
+
+  .liquid-glass-primary-light:disabled::before,
+  .liquid-glass-primary-dark:disabled::before,
+  .liquid-glass-secondary-light:disabled::before,
+  .liquid-glass-secondary-dark:disabled::before,
+  .liquid-glass-outline-light:disabled::before,
+  .liquid-glass-outline-dark:disabled::before {
+    animation: none;
+  }
+
+  /* Shimmer Button - Light Mode (Green) */
+  .shimmer-button-light {
+    position: relative;
+    overflow: hidden;
+    background: #065F46;
+    box-shadow:
+      0 4px 15px -4px rgba(6, 95, 70, 0.5),
+      inset 0 1px 0 rgba(255, 255, 255, 0.2),
+      inset 0 -1px 0 rgba(0, 0, 0, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(8px);
+  }
+
+  .shimmer-button-light::before {
+    display: none;
+  }
+
+  /* Shimmer Button - Dark Mode (Green) */
+  .shimmer-button-dark {
+    position: relative;
+    overflow: hidden;
+    background: #34d399;
+    box-shadow:
+      0 4px 15px -4px rgba(52, 211, 153, 0.3),
+      inset 0 1px 0 rgba(255, 255, 255, 0.3),
+      inset 0 -1px 0 rgba(0, 0, 0, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(8px);
+  }
+
+  .shimmer-button-dark::before {
+    display: none;
+  }
+
+  .shimmer-button-light:hover,
+  .shimmer-button-dark:hover {
+    transform: translateY(-2px) scale(1.02);
+  }
+
+  .shimmer-button-light:active,
+  .shimmer-button-dark:active {
+    transform: translateY(0) scale(0.98);
+  }
+}
+
+/* ══════════ ACTIVITY KEYFRAMES ══════════ */
+@keyframes whale-dive-bubbles {
+  0% { transform: translateY(0) translateX(0) scale(0.3); opacity: 0; }
+  10% { opacity: 0.7; }
+  100% { transform: translateY(-70px) translateX(-8px) scale(1.1); opacity: 0; }
+}
+@keyframes wave-surface {
+  0%, 100% { transform: translateX(0) scaleY(1); }
+  50% { transform: translateX(-25px) scaleY(0.92); }
+}
+@keyframes paper-fold {
+  0% { transform: perspective(400px) rotateY(0deg); opacity: 0.3; }
+  100% { transform: perspective(400px) rotateY(180deg); opacity: 1; }
+}
+@keyframes crane-glow {
+  0%, 100% { filter: drop-shadow(0 0 0 transparent); }
+  50% { filter: drop-shadow(0 0 14px rgba(217, 181, 106, 0.5)); }
+}
+@keyframes memory-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0); }
+  50% { box-shadow: 0 0 10px 3px rgba(52, 211, 153, 0.25); }
+}
+@keyframes compress-merge {
+  0% { transform: scaleY(1); opacity: 1; }
+  50% { transform: scaleY(0.3); opacity: 0.5; }
+  100% { transform: scaleY(0.6); opacity: 0.85; background: #D4AF37; }
+}
+@keyframes cocoon-pulse {
+  0%, 100% { transform: scale(1); filter: brightness(1); }
+  50% { transform: scale(1.04); filter: brightness(1.2); }
+}
+@keyframes wing-flutter {
+  0%, 100% { transform: scaleX(1) rotateY(0deg); }
+  25% { transform: scaleX(0.82) rotateY(18deg); }
+  75% { transform: scaleX(0.82) rotateY(-18deg); }
+}
+@keyframes shield-pulse {
+  0%, 100% { filter: drop-shadow(0 0 0 transparent); }
+  50% { filter: drop-shadow(0 0 16px var(--shield-color, rgba(52,211,153,0.4))); }
+}
+@keyframes water-ripple {
+  0% { transform: scale(0.3); opacity: 0.5; border-width: 2px; }
+  100% { transform: scale(3); opacity: 0; border-width: 0.5px; }
+}
+@keyframes lily-pad-float {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  33% { transform: translateY(-2px) rotate(0.5deg); }
+  66% { transform: translateY(1px) rotate(-0.3deg); }
+}
+@keyframes frog-squash {
+  0% { transform: scaleX(1) scaleY(1); }
+  40% { transform: scaleX(1.2) scaleY(0.8); }
+  70% { transform: scaleX(0.9) scaleY(1.15); }
+  100% { transform: scaleX(1) scaleY(1); }
+}
+@keyframes caterpillar-bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-3px); }
+}
+@keyframes token-float {
+  0% { transform: translateY(0) scale(1); opacity: 0.8; }
+  100% { transform: translateY(-50px) scale(0.3); opacity: 0; }
+}

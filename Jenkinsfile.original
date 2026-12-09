@@ -1,0 +1,35 @@
+// See https://www.opendevstack.org/ods-documentation/ for usage and customization.
+
+@Library('ods-jenkins-shared-library@4.x') _
+
+odsComponentPipeline(
+  imageStreamTag: 'ods/jenkins-agent-nodejs22:4.x',
+  branchToEnvironmentMapping: [
+    'master': 'dev',
+  // 'release/': 'test'
+  ]
+) { context ->
+  odsComponentFindOpenShiftImageOrElse(context) {
+    stageBuild(context)
+    stageUnitTest(context)
+    odsComponentStageScanWithSonar(context)
+    odsComponentStageBuildOpenShiftImage(context)
+  }
+  odsComponentStageRolloutOpenShiftDeployment(context)
+}
+
+def stageBuild(def context) {
+  stage('Build') {
+    sh 'npm install'
+    sh 'npm run build'
+    sh 'mkdir -p docker/dist'
+    sh 'cp -r dist docker/dist'
+    sh 'cp -r node_modules docker/dist/node_modules'
+  }
+}
+
+def stageUnitTest(def context) {
+  stage('Unit Test') {
+    sh 'npm run test'
+  }
+}
