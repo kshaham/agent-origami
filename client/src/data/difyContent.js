@@ -252,14 +252,14 @@ export const difyContent = {
     ],
     whyItMatters: [
       'Safety and guardrails serve different purposes: safety blocks harmful content (violence, harassment), while guardrails keep the agent within its intended scope (topic limits, data access rules, response quality) — you need both for production',
-      'Without guardrails, even a safe agent can drift off-topic, reveal internal instructions through prompt injection, or generate confidently wrong answers — the guard dog enforces boundaries that the LLM alone cannot',
+      'Without guardrails, even a safe agent can drift off-topic, expose private configuration, or generate confidently wrong answers — the guard dog enforces boundaries that the LLM alone cannot',
     ],
     keyConceptsTitle: 'Dify Safety & Guardrails',
     keyConcepts: [
       'Moderation Feature — Toggle content moderation in Dify\'s builder to scan inputs and outputs for harmful, inappropriate, or policy-violating content',
       'Sensitive Word Guardrails — Define custom blocked words, phrases, and patterns that the agent will never produce or respond to',
       'OpenAI Moderation API — Automated content classification across categories (violence, harassment, self-harm, sexual content) with configurable thresholds',
-      'Prompt Injection Defense — Detect and block attempts to override instructions; combine explicit Instructions block boundaries with moderation scanning',
+      'Source boundaries — Retrieved documents supply evidence. Tool permissions come from the workspace configuration.',
       'Output Guardrails — Response length limits, formatting enforcement, confidence thresholds for uncertain answers, and fallback behavior when the agent doesn\'t know',
     ],
     technicalDetails:

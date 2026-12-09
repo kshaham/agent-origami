@@ -836,7 +836,7 @@ export default function AgentDemo() {
           {
             heading: 'How It Works',
             content:
-              'Safety:\n• Content moderation filters harmful or inappropriate inputs and outputs\n• PII detection automatically redacts personal information\n• Prompt injection defense blocks attempts to override agent instructions\n• Topic boundaries keep conversations within defined scope\n• Output filtering ensures responses meet quality and safety standards',
+              'Safety:\n• Content moderation filters harmful or inappropriate inputs and outputs\n• PII detection automatically redacts personal information\n• Source checks keep retrieved content separate from application settings\n• Topic boundaries keep conversations within defined scope\n• Output filtering ensures responses meet quality and safety standards',
           },
           {
             heading: 'Best Practices',

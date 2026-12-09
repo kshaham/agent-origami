@@ -555,7 +555,7 @@ export const agentComponents = [
     keyConcepts: [
       'Content Moderation — Filter harmful, inappropriate, or off-topic content from both inputs and outputs',
       'PII Detection — Automatically identify and redact personal information like emails, phone numbers, and addresses',
-      'Prompt Injection Defense — Detect and block attempts to override the agent\'s instructions through malicious input',
+      'Input provenance — A retrieved passage is a source of evidence. Its author has no authority over the agent configuration.',
       'Topic Boundaries — Restrict the agent to approved subject areas and gracefully decline off-topic requests',
       'Output Validation — Verify that responses meet quality, accuracy, and compliance standards before delivery',
     ],

@@ -184,7 +184,7 @@ export default function DataFlowReactor() {
       fixes: [
         {
           action: 'Add Instructions Protection',
-          message: '🛡️ Attackers overriding instructions!',
+          message: '🛡️ Untrusted content in a settings field!',
           explanation: 'Protect agent instructions from being modified by user inputs.',
           icon: '🔒',
         },
@@ -202,8 +202,8 @@ export default function DataFlowReactor() {
         },
         {
           action: 'Add Instruction Hierarchy',
-          message: '📊 Prioritize system instructions!',
-          explanation: 'System instructions always override user inputs.',
+          message: '📊 Separate settings and input',
+          explanation: 'Only application settings define which tools are available.',
           icon: '⬆️',
         },
         {
@@ -1134,7 +1134,7 @@ export default function DataFlowReactor() {
         'Ensures tools work before deployment. Catches 90% of integration issues before production.',
       ],
       'prompt-injection': [
-        'Prevents users from overriding critical safety instructions. Protects against "ignore previous instructions" attacks.',
+        'Keeps workflow settings separate from the text supplied by users.',
         'Removes malicious patterns and special characters. Blocks 95% of basic injection attempts.',
         'Detects and blocks known attack patterns in real-time. Stops advanced injection techniques.',
         'Ensures system instructions always take precedence. Prevents user prompts from bypassing safety.',
